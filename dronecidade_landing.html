@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Curso Básico de Pilotagem de Drone com Evandro Lisboa — Legislação, Manuseio e Segurança. Turmas individuais ou em grupo no Noroeste Fluminense.">
+<meta property="og:title" content="Curso de Pilotagem de Drone — Dronecidade">
+<meta property="og:description" content="Transforme sua paixão por drones em hobby seguro ou carreira profissional. ANAC · ANATEL · SARPAS.">
+<meta property="og:type" content="website">
+<title>Curso de Pilotagem de Drone — Dronecidade · Evandro Lisboa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0c10;
+  --bg2: #0e1118;
+  --bg3: #131820;
+  --surface: rgba(255,255,255,0.04);
+  --surface-hover: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --ciano: #00d4f0;
+  --ciano-dim: rgba(0,212,240,0.12);
+  --ciano-glow: rgba(0,212,240,0.25);
+  --amarelo: #f5c400;
+  --amarelo-dim: rgba(245,196,0,0.12);
+  --verde: #22c55e;
+  --vermelho: #ef4444;
+  --branco: #f0f4f8;
+  --texto: rgba(240,244,248,0.82);
+  --texto-mutado: rgba(240,244,248,0.45);
+  --fonte-display: 'Bebas Neue', sans-serif;
+  --fonte-cond: 'Barlow Condensed', sans-serif;
+  --fonte-body: 'Barlow', sans-serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fonte-body);
+  background: var(--bg);
+  color: var(--branco);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── UTILITY ─────────────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 6rem 0; }
+.section-sm { padding: 4rem 0; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--fonte-cond);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 50px;
+  margin-bottom: 1.2rem;
+}
+.tag-ciano { background: var(--ciano-dim); color: var(--ciano); border: 1px solid rgba(0,212,240,0.25); }
+.tag-amarelo { background: var(--amarelo-dim); color: var(--amarelo); border: 1px solid rgba(245,196,0,0.25); }
+.tag-verde { background: rgba(34,197,94,0.1); color: var(--verde); border: 1px solid rgba(34,197,94,0.25); }
+
+.eyebrow {
+  font-family: var(--fonte-cond);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ciano); margin-bottom: 0.8rem; display: block;
+}
+
+h2.sec-title {
+  font-family: var(--fonte-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 0.95;
+  letter-spacing: 0.02em; margin-bottom: 1.2rem;
+}
+h2.sec-title .hl { color: var(--ciano); }
+h2.sec-title .hl2 { color: var(--amarelo); }
+
+p.sec-desc {
+  font-size: 1rem; color: var(--texto);
+  max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem;
+}
+
+.divider-line {
+  width: 48px; height: 3px;
+  background: linear-gradient(90deg, var(--ciano), transparent);
+  border-radius: 2px; margin-bottom: 1.5rem;
+}
+.center { text-align: center; }
+.center .divider-line { margin: 0 auto 1.5rem; }
+.center .sec-desc { margin: 0 auto 2.5rem; }
+
+/* GLOW ACCENT */
+.glow-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ciano);
+  box-shadow: 0 0 8px var(--ciano), 0 0 16px var(--ciano-glow);
+  margin-right: 8px; flex-shrink: 0; margin-top: 6px;
+}
+
+/* ─── HEADER / NAV ─────────────────────────────────────── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: rgba(10,12,16,0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem; letter-spacing: 0.06em;
+  color: var(--branco); text-decoration: none;
+}
+.logo span { color: var(--ciano); }
+
+nav ul {
+  list-style: none; display: flex; gap: 2rem;
+}
+nav ul a {
+  font-family: var(--fonte-cond); font-weight: 600; font-size: 0.82rem;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  color: var(--texto-mutado); transition: color 0.2s;
+}
+nav ul a:hover { color: var(--branco); }
+
+.nav-cta {
+  font-family: var(--fonte-cond); font-weight: 700; font-size: 0.78rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 9px 22px; border-radius: 6px;
+  background: var(--ciano); color: #001a20;
+  text-decoration: none; transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: #00eeff; }
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 60px; position: relative; overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,240,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,240,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 60% 40%, black 20%, transparent 80%);
+}
+.hero-radial {
+  position: absolute; top: -10%; right: -5%;
+  width: 60vw; height: 90vh;
+  background: radial-gradient(ellipse at 70% 30%, rgba(0,212,240,0.08) 0%, transparent 65%);
+}
+.hero-radial2 {
+  position: absolute; bottom: 0; left: 20%;
+  width: 40vw; height: 50vh;
+  background: radial-gradient(ellipse at 50% 80%, rgba(245,196,0,0.05) 0%, transparent 60%);
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  padding: 5rem 0;
+}
+
+.hero-label {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--fonte-cond); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--ciano);
+  margin-bottom: 1.5rem;
+}
+.hero-label::before {
+  content: ''; display: block; width: 24px; height: 1px; background: var(--ciano);
+}
+
+h1.hero-title {
+  font-family: var(--fonte-display);
+  font-size: clamp(3.8rem, 7vw, 6.5rem);
+  line-height: 0.88; letter-spacing: 0.01em;
+  margin-bottom: 1.8rem;
+}
+h1.hero-title .hl { color: var(--ciano); display: block; }
+
+.hero-desc {
+  font-size: 1.05rem; color: var(--texto); line-height: 1.75;
+  max-width: 460px; margin-bottom: 2.5rem;
+}
+
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  font-family: var(--fonte-cond); font-weight: 700; font-size: 0.88rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 14px 32px; border-radius: 7px;
+  background: var(--ciano); color: #001a20;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: #00eeff; transform: translateY(-1px); }
+.btn-ghost {
+  font-family: var(--fonte-cond); font-weight: 700; font-size: 0.88rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 14px 32px; border-radius: 7px;
+  background: transparent; color: var(--branco);
+  border: 1px solid var(--border-strong);
+  text-decoration: none; cursor: pointer;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.3); }
+
+.hero-trust {
+  display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+}
+.trust-item {
+  font-family: var(--fonte-cond); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-mutado);
+  display: flex; align-items: center; gap: 6px;
+}
+.trust-item::before { content: '✓'; color: var(--ciano); font-size: 0.75rem; }
+
+/* HERO RIGHT — STATS PANEL */
+.hero-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.panel-header {
+  padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.panel-dot { width: 8px; height: 8px; border-radius: 50%; }
+.panel-dot.c { background: var(--ciano); box-shadow: 0 0 6px var(--ciano); }
+.panel-dot.y { background: var(--amarelo); }
+.panel-dot.g { background: var(--verde); }
+.panel-title {
+  font-family: var(--fonte-cond); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-mutado);
+  margin-left: 4px;
+}
+.panel-body { padding: 1.5rem; }
+.panel-stat {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+}
+.panel-stat:last-child { border-bottom: none; padding-bottom: 0; }
+.ps-label {
+  font-size: 0.8rem; color: var(--texto-mutado); line-height: 1.3; max-width: 180px;
+}
+.ps-val {
+  font-family: var(--fonte-display); font-size: 1.8rem; color: var(--ciano);
+  letter-spacing: 0.04em; white-space: nowrap;
+}
+.ps-val.am { color: var(--amarelo); }
+.ps-val.gr { color: var(--verde); }
+
+/* ─── LOGOS BAR ─────────────────────────────────────────── */
+.logos-bar {
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.logos-inner {
+  display: flex; align-items: center; justify-content: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.logo-badge {
+  font-family: var(--fonte-cond); font-weight: 800; font-size: 0.8rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-mutado);
+  display: flex; align-items: center; gap: 8px;
+}
+.logo-badge svg { opacity: 0.5; }
+.logo-sep { width: 1px; height: 20px; background: var(--border); }
+
+/* ─── SOBRE ─────────────────────────────────────────────── */
+.sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.sobre-photo-wrap { position: relative; }
+.sobre-photo {
+  width: 100%; aspect-ratio: 4/5; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #0d1a2a 0%, #0a2540 50%, #051530 100%);
+  border: 1px solid var(--border); overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-big {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--ciano), #0057a8);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fonte-display); font-size: 2.5rem; color: #001a20;
+  letter-spacing: 0.08em;
+}
+.sobre-photo-accent {
+  position: absolute; top: 1.5rem; left: -1rem;
+  background: var(--ciano); color: #001a20;
+  font-family: var(--fonte-cond); font-weight: 900; font-size: 0.68rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 5px;
+  box-shadow: 0 4px 20px var(--ciano-glow);
+}
+.sobre-photo-accent2 {
+  position: absolute; bottom: 1.5rem; right: -1rem;
+  background: var(--bg3); border: 1px solid var(--border-strong);
+  font-family: var(--fonte-cond); font-weight: 700; font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--amarelo); padding: 8px 14px; border-radius: 5px;
+}
+.sobre-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+.sbadge {
+  font-family: var(--fonte-cond); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 5px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--texto-mutado);
+}
+.sbadge.active { background: var(--ciano-dim); border-color: rgba(0,212,240,0.3); color: var(--ciano); }
+
+.sobre-text { padding-top: 1rem; }
+.sobre-text p { font-size: 0.95rem; color: var(--texto); line-height: 1.8; margin-bottom: 1rem; }
+.sobre-text p strong { color: var(--branco); font-weight: 600; }
+
+.sobre-reg {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.2rem 1.4rem; margin-top: 1.5rem;
+}
+.reg-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 0; font-size: 0.78rem;
+}
+.reg-row:not(:last-child) { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 3px; }
+.reg-key { color: var(--texto-mutado); font-family: var(--fonte-cond); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.68rem; }
+.reg-val { color: var(--branco); font-weight: 500; font-size: 0.78rem; }
+
+/* ─── CURSOS ─────────────────────────────────────────────── */
+.cursos-bg { background: var(--bg2); }
+.niveis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.nivel-card {
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border); position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+  display: flex; flex-direction: column;
+}
+.nivel-card:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+.nivel-top {
+  padding: 2rem 1.8rem 1.5rem; flex: 1;
+}
+.nivel-num {
+  font-family: var(--fonte-display); font-size: 4.5rem; line-height: 1;
+  opacity: 0.08; position: absolute; right: 1.2rem; top: 0.5rem; letter-spacing: -0.02em;
+}
+.nivel-badge-pill {
+  font-family: var(--fonte-cond); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 50px; margin-bottom: 1rem; display: inline-block;
+}
+.nivel-card h3 {
+  font-family: var(--fonte-display); font-size: 1.7rem; line-height: 1;
+  letter-spacing: 0.03em; margin-bottom: 0.5rem;
+}
+.nivel-obj {
+  font-size: 0.8rem; color: var(--texto-mutado); margin-bottom: 1.2rem;
+  font-style: italic; line-height: 1.5;
+}
+.nivel-list { list-style: none; }
+.nivel-list li {
+  display: flex; gap: 10px; font-size: 0.82rem; color: var(--texto);
+  line-height: 1.45; padding: 6px 0; border-top: 1px solid var(--border);
+}
+.nivel-list li:first-child { border-top: none; }
+.nivel-list li::before {
+  content: '›'; font-weight: 700; flex-shrink: 0; font-size: 1rem; margin-top: -1px;
+}
+
+.nivel-foot {
+  padding: 1.2rem 1.8rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--fonte-cond); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-mutado);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.n1 { background: linear-gradient(160deg, #091522 0%, #0d1f30 100%); }
+.n1 .nivel-list li::before { color: var(--ciano); }
+.n1 .nivel-badge-pill { background: var(--ciano-dim); color: var(--ciano); border: 1px solid rgba(0,212,240,0.25); }
+.n1 h3 { color: var(--ciano); }
+.n1 .nivel-num { color: var(--ciano); }
+
+.n2 { background: linear-gradient(160deg, #1a1400 0%, #231c00 100%); }
+.n2 .nivel-list li::before { color: var(--amarelo); }
+.n2 .nivel-badge-pill { background: var(--amarelo-dim); color: var(--amarelo); border: 1px solid rgba(245,196,0,0.25); }
+.n2 h3 { color: var(--amarelo); }
+.n2 .nivel-num { color: var(--amarelo); }
+
+.n3 { background: linear-gradient(160deg, #0a1a10 0%, #0d2015 100%); }
+.n3 .nivel-list li::before { color: var(--verde); }
+.n3 .nivel-badge-pill { background: rgba(34,197,94,0.1); color: var(--verde); border: 1px solid rgba(34,197,94,0.25); }
+.n3 h3 { color: var(--verde); }
+.n3 .nivel-num { color: var(--verde); }
+
+/* ─── MERCADO ─────────────────────────────────────────────── */
+.mercado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+.stats-list { display: flex; flex-direction: column; gap: 1rem; }
+.stat-row {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.2rem 1.4rem;
+  display: flex; gap: 1.2rem; align-items: center;
+  transition: border-color 0.2s;
+}
+.stat-row:hover { border-color: var(--border-strong); }
+.stat-num-big {
+  font-family: var(--fonte-display); font-size: 2rem; white-space: nowrap;
+  line-height: 1; letter-spacing: 0.03em;
+}
+.stat-num-big.c { color: var(--ciano); }
+.stat-num-big.y { color: var(--amarelo); }
+.stat-num-big.g { color: var(--verde); }
+.stat-desc { font-size: 0.82rem; color: var(--texto); line-height: 1.4; }
+.stat-desc strong { color: var(--branco); font-weight: 600; }
+
+.salary-section h3 {
+  font-family: var(--fonte-display); font-size: 2rem; margin-bottom: 1.2rem; letter-spacing: 0.03em;
+}
+.sal-item {
+  padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center;
+}
+.sal-item:last-child { border-bottom: none; }
+.sal-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sal-label { font-size: 0.82rem; color: var(--texto); line-height: 1.3; }
+.sal-label strong { color: var(--branco); font-size: 0.85rem; display: block; }
+.sal-val {
+  font-family: var(--fonte-cond); font-weight: 700; font-size: 0.88rem;
+  letter-spacing: 0.04em; white-space: nowrap; text-align: right;
+}
+
+/* ─── ÁREAS ─────────────────────────────────────────────── */
+.areas-bg { background: var(--bg2); }
+.areas-grid-8 {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem;
+}
+.area-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.5rem 1.2rem;
+  transition: all 0.25s; cursor: default;
+}
+.area-card:hover {
+  background: var(--surface-hover); border-color: rgba(0,212,240,0.25);
+  transform: translateY(-3px);
+}
+.area-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+.area-card h4 {
+  font-family: var(--fonte-cond); font-weight: 800; font-size: 0.9rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--branco);
+  margin-bottom: 0.4rem; line-height: 1.2;
+}
+.area-card p { font-size: 0.78rem; color: var(--texto-mutado); line-height: 1.5; }
+.area-card .hot {
+  display: inline-block; font-family: var(--fonte-cond); font-size: 0.6rem;
+  font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 3px;
+  background: rgba(245,196,0,0.15); color: var(--amarelo);
+  border: 1px solid rgba(245,196,0,0.25); margin-top: 6px;
+}
+
+/* ─── LEGISLAÇÃO ─────────────────────────────────────────── */
+.leg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3rem; }
+.leg-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.6rem; position: relative; overflow: hidden;
+}
+.leg-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--ciano), transparent);
+}
+.leg-card.y::before { background: linear-gradient(90deg, var(--amarelo), transparent); }
+.leg-card.g::before { background: linear-gradient(90deg, var(--verde), transparent); }
+.leg-card.r::before { background: linear-gradient(90deg, #f97316, transparent); }
+
+.leg-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.leg-logo {
+  width: 42px; height: 42px; border-radius: 8px;
+  background: var(--ciano-dim); border: 1px solid rgba(0,212,240,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fonte-display); font-size: 0.9rem; color: var(--ciano); letter-spacing: 0.04em;
+}
+.leg-logo.y { background: var(--amarelo-dim); border-color: rgba(245,196,0,0.2); color: var(--amarelo); }
+.leg-logo.g { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.2); color: var(--verde); }
+.leg-logo.o { background: rgba(249,115,22,0.1); border-color: rgba(249,115,22,0.2); color: #fb923c; }
+
+.leg-card h4 { font-family: var(--fonte-cond); font-weight: 800; font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.leg-card .sub { font-size: 0.72rem; color: var(--texto-mutado); }
+.leg-card p { font-size: 0.82rem; color: var(--texto); line-height: 1.65; }
+.leg-card .note {
+  margin-top: 0.8rem; font-size: 0.73rem; color: var(--texto-mutado);
+  border-left: 2px solid var(--border-strong); padding-left: 10px; line-height: 1.5;
+}
+
+/* ─── EQUIPAMENTOS ─────────────────────────────────────────── */
+.equip-bg { background: var(--bg2); }
+.equip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+.equip-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.5rem; transition: all 0.25s;
+}
+.equip-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.equip-hl {
+  font-family: var(--fonte-cond); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 4px; margin-bottom: 0.8rem;
+  display: inline-block;
+}
+.equip-card h4 {
+  font-family: var(--fonte-cond); font-weight: 800; font-size: 1rem;
+  letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--branco);
+}
+.equip-card p { font-size: 0.8rem; color: var(--texto-mutado); line-height: 1.6; }
+.equip-card .models {
+  margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 5px;
+}
+.model-tag {
+  font-size: 0.65rem; font-family: var(--fonte-cond); font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
+  background: rgba(255,255,255,0.06); color: var(--texto-mutado); border: 1px solid var(--border);
+}
+
+/* ─── CTA / CONTATO ─────────────────────────────────────────── */
+.cta-section { position: relative; overflow: hidden; }
+.cta-bg-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(0,212,240,0.07) 0%, transparent 70%);
+}
+.cta-border {
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 5rem 4rem;
+  position: relative; text-align: center;
+  background: var(--surface);
+}
+.cta-border::before, .cta-border::after {
+  content: ''; position: absolute;
+  left: 50%; transform: translateX(-50%);
+  background: var(--ciano);
+}
+.cta-border::before { top: 0; width: 80px; height: 1px; box-shadow: 0 0 12px var(--ciano-glow); }
+.cta-border::after { bottom: 0; width: 40px; height: 1px; }
+
+.cta-border h2 {
+  font-family: var(--fonte-display); font-size: clamp(2.8rem, 5vw, 4.5rem);
+  letter-spacing: 0.02em; line-height: 0.95; margin-bottom: 1.2rem;
+}
+.cta-border h2 .hl { color: var(--ciano); display: block; }
+.cta-border p { font-size: 1rem; color: var(--texto); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+
+.cta-cards { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.cta-card {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.4rem; text-align: center; min-width: 160px;
+}
+.cta-card .ci { font-size: 1.3rem; margin-bottom: 0.3rem; }
+.cta-card .cl {
+  font-family: var(--fonte-cond); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-mutado);
+  display: block; margin-bottom: 3px;
+}
+.cta-card .cv { font-size: 0.85rem; color: var(--branco); font-weight: 500; }
+
+.btn-cta-big {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--fonte-display); font-size: 1.2rem; letter-spacing: 0.08em;
+  padding: 18px 48px; border-radius: 8px;
+  background: var(--ciano); color: #001a20;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.btn-cta-big:hover { background: #00eeff; transform: translateY(-2px); }
+.btn-cta-big::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%); transition: transform 0.4s;
+}
+.btn-cta-big:hover::before { transform: translateX(100%); }
+
+.social-row { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+.soc-link {
+  font-family: var(--fonte-cond); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--texto-mutado); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 0.2s;
+}
+.soc-link:hover { color: var(--ciano); }
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border); padding: 2.5rem 0;
+  background: var(--bg);
+}
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-logo { font-family: var(--fonte-display); font-size: 1.2rem; letter-spacing: 0.06em; }
+.footer-logo span { color: var(--ciano); }
+.footer-copy { font-size: 0.75rem; color: var(--texto-mutado); line-height: 1.6; text-align: right; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.73rem; color: var(--texto-mutado); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--branco); }
+
+/* ─── SCROLL ANIMATION ─────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
+
+/* ─── MOBILE ─────────────────────────────────────────────── */
+.hamburger { display: none; cursor: pointer; background: none; border: none; color: var(--branco); font-size: 1.3rem; padding: 4px; }
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  nav ul, .nav-cta { display: none; }
+  .hamburger { display: block; }
+  .mobile-nav { display: none; position: fixed; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1.5rem; z-index: 998; }
+  .mobile-nav.open { display: flex; flex-direction: column; gap: 1rem; }
+  .mobile-nav a { font-family: var(--fonte-cond); font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--branco); text-decoration: none; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .mobile-nav .m-cta { background: var(--ciano); color: #001a20; border-radius: 6px; padding: 10px 20px; border: none; margin-top: 0.5rem; }
+
+  .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-panel { display: none; }
+  .sobre-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .niveis-grid { grid-template-columns: 1fr; }
+  .mercado-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .areas-grid-8 { grid-template-columns: repeat(2, 1fr); }
+  .leg-grid { grid-template-columns: 1fr; }
+  .equip-grid { grid-template-columns: 1fr 1fr; }
+  .cta-border { padding: 3rem 1.5rem; }
+  .section { padding: 4rem 0; }
+  h1.hero-title { font-size: 3.5rem; }
+}
+@media (max-width: 600px) {
+  .equip-grid { grid-template-columns: 1fr; }
+  .areas-grid-8 { grid-template-columns: repeat(2, 1fr); }
+  .logos-inner { gap: 1.2rem; }
+  .logo-sep { display: none; }
+  .stat-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ─── HERO ENTRY ANIM ─────────────────────────────────────── */
+@keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.hero-label { animation: fadeInUp 0.6s ease 0.1s both; }
+h1.hero-title { animation: fadeInUp 0.7s ease 0.2s both; }
+.hero-desc { animation: fadeInUp 0.7s ease 0.35s both; }
+.hero-btns { animation: fadeInUp 0.7s ease 0.48s both; }
+.hero-trust { animation: fadeInUp 0.7s ease 0.58s both; }
+.hero-panel { animation: fadeInUp 0.8s ease 0.3s both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">Drone<span>Cidade</span></a>
+      <nav>
+        <ul>
+          <li><a href="#curso">Curso</a></li>
+          <li><a href="#mercado">Mercado</a></li>
+          <li><a href="#areas">Áreas</a></li>
+          <li><a href="#legislacao">Legislação</a></li>
+          <li><a href="#instrutor">Instrutor</a></li>
+        </ul>
+      </nav>
+      <a href="#contato" class="nav-cta">Quero Me Inscrever</a>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#curso" onclick="toggleMenu()">Curso</a>
+  <a href="#mercado" onclick="toggleMenu()">Mercado</a>
+  <a href="#areas" onclick="toggleMenu()">Áreas</a>
+  <a href="#legislacao" onclick="toggleMenu()">Legislação</a>
+  <a href="#instrutor" onclick="toggleMenu()">Instrutor</a>
+  <a href="#contato" class="m-cta" onclick="toggleMenu()">Quero Me Inscrever</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-radial"></div>
+    <div class="hero-radial2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label">Dronecidade · Noroeste Fluminense · Mar. 2026</div>
+        <h1 class="hero-title">
+          Curso de<br>Pilotagem de
+          <span class="hl">Drone</span>
+        </h1>
+        <p class="hero-desc">
+          Legislação, manuseio e segurança para voar com confiança. Do primeiro voo à carreira profissional — com quem opera desde 2018 e conhece as normas da ANAC, ANATEL e SARPAS na prática.
+        </p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn-primary">Garantir Minha Vaga ›</a>
+          <a href="#curso" class="btn-ghost">Ver o Conteúdo</a>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-item">ANAC Registrado</span>
+          <span class="trust-item">ANATEL Homologado</span>
+          <span class="trust-item">SARPAS Cadastrado</span>
+          <span class="trust-item">Piloto desde 2018</span>
+        </div>
+      </div>
+
+      <!-- PAINEL STATS -->
+      <div class="hero-panel">
+        <div class="panel-header">
+          <div class="panel-dot c"></div>
+          <div class="panel-dot y"></div>
+          <div class="panel-dot g"></div>
+          <span class="panel-title">Mercado Brasileiro de Drones · 2025</span>
+        </div>
+        <div class="panel-body">
+          <div class="panel-stat">
+            <div class="ps-label">Pilotos registrados<br>no SARPAS</div>
+            <div class="ps-val">162k</div>
+          </div>
+          <div class="panel-stat">
+            <div class="ps-label">Crescimento de empresas<br>especializadas (4 anos)</div>
+            <div class="ps-val am">+24%</div>
+          </div>
+          <div class="panel-stat">
+            <div class="ps-label">Crescimento em vendas<br>de drones agrícolas</div>
+            <div class="ps-val gr">3000%</div>
+          </div>
+          <div class="panel-stat">
+            <div class="ps-label">Solicitações de voo no<br>1º trim. 2025 (DECEA)</div>
+            <div class="ps-val">+22%</div>
+          </div>
+          <div class="panel-stat">
+            <div class="ps-label">Novos negócios de drone<br>somente em 2023</div>
+            <div class="ps-val am">765</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="logos-bar">
+  <div class="container">
+    <div class="logos-inner">
+      <span class="logo-badge">ANAC</span>
+      <div class="logo-sep"></div>
+      <span class="logo-badge">ANATEL</span>
+      <div class="logo-sep"></div>
+      <span class="logo-badge">SARPAS · DECEA</span>
+      <div class="logo-sep"></div>
+      <span class="logo-badge">DJI Consumer</span>
+      <div class="logo-sep"></div>
+      <span class="logo-badge">AirData UAV</span>
+      <div class="logo-sep"></div>
+      <span class="logo-badge">DCN RJ</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SOBRE O INSTRUTOR -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section" id="instrutor">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-photo-wrap reveal">
+        <div class="sobre-photo">
+          <div>
+            <div class="avatar-big" style="margin:0 auto 1rem;">EL</div>
+            <p style="font-family:var(--fonte-display); font-size:1.4rem; letter-spacing:0.06em; text-align:center; color:var(--texto-mutado);">Evandro Lisboa</p>
+          </div>
+          <div class="sobre-photo-accent">Piloto UAS · Desde 2018</div>
+          <div class="sobre-photo-accent2">@dronecidade</div>
+        </div>
+        <div class="sobre-badges">
+          <span class="sbadge active">ANAC PR-957280421</span>
+          <span class="sbadge active">ANATEL 02258-25-07248</span>
+          <span class="sbadge active">SARPAS Cadastrado</span>
+          <span class="sbadge">DCN RJ · Administrador</span>
+          <span class="sbadge">DJI Mini 5 Pro</span>
+          <span class="sbadge">Drone Cidade</span>
+        </div>
+      </div>
+
+      <div class="sobre-text reveal reveal-d1">
+        <span class="eyebrow">Sobre o Instrutor</span>
+        <div class="divider-line"></div>
+        <h2 class="sec-title">Evandro <span class="hl">Lisboa</span></h2>
+        <p>Piloto de drone UAS ativo desde dezembro de 2018, com toda a documentação regularizada junto à ANAC, ANATEL e SARPAS. Opera na linha Consumer DJI e atua como administrador do <strong>Drone Club Noroeste RJ (DCN RJ)</strong> — @droneclubnoroesterj.</p>
+        <p>Com anos de prática em campo, conhece de perto os erros mais comuns de quem começa sem orientação: drone sem registro, voo em área restrita, falta de seguro, imagens captadas ilegalmente. O curso foi desenhado justamente para evitar todos esses problemas.</p>
+        <p>Os cursos são realizados em turmas <strong>individuais ou de até 5 alunos</strong>, garantindo atenção personalizada e aprendizado real — com ou sem drone próprio.</p>
+
+        <div class="sobre-reg">
+          <div class="reg-row">
+            <span class="reg-key">Instagram / YouTube</span>
+            <span class="reg-val">@dronecidade · @evandrolisboamkt</span>
+          </div>
+          <div class="reg-row">
+            <span class="reg-key">ANAC (SISANT)</span>
+            <span class="reg-val">PR-957280421</span>
+          </div>
+          <div class="reg-row">
+            <span class="reg-key">ANATEL</span>
+            <span class="reg-val">02258-25-07248</span>
+          </div>
+          <div class="reg-row">
+            <span class="reg-key">Drone Atual</span>
+            <span class="reg-val">DJI Mini 5 Pro</span>
+          </div>
+          <div class="reg-row">
+            <span class="reg-key">Clube</span>
+            <span class="reg-val">DCN RJ · @droneclubnoroesterj</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- NÍVEIS DO CURSO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section cursos-bg" id="curso">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Estrutura do Curso</span>
+      <div class="divider-line"></div>
+      <h2 class="sec-title">3 Níveis de <span class="hl">Formação</span></h2>
+      <p class="sec-desc">Do zero absoluto à especialização profissional. Cada nível é independente — você escolhe onde quer chegar.</p>
+    </div>
+
+    <div class="niveis-grid">
+
+      <div class="nivel-card n1 reveal reveal-d1">
+        <div class="nivel-num">01</div>
+        <div class="nivel-top">
+          <span class="nivel-badge-pill">Nível 1 · 8 horas</span>
+          <h3>Da Aquisição ao Primeiro Voo</h3>
+          <p class="nivel-obj">Conhecer o equipamento, as regras e os procedimentos de primeiro voo com segurança.</p>
+          <ul class="nivel-list">
+            <li>Legislação aplicada: ANAC, ANATEL, DECEA e limites operacionais</li>
+            <li>Noções de segurança operacional e responsabilidades do piloto</li>
+            <li>Conhecimento básico do equipamento — Linha Consumer DJI</li>
+            <li>Funcionalidades, configurações iniciais e boas práticas</li>
+            <li>Fundamentos de captação e uso responsável de imagens</li>
+            <li>Panorama de mercado: carreiras e especializações possíveis</li>
+            <li>Indicação de cursos complementares e caminhos de habilitação</li>
+          </ul>
+        </div>
+        <div class="nivel-foot">
+          <span class="glow-dot" style="background:var(--ciano); box-shadow: 0 0 6px var(--ciano); width:6px; height:6px; border-radius:50%; display:inline-block;"></span>
+          Individual ou até 3 alunos · Com ou sem drone
+        </div>
+      </div>
+
+      <div class="nivel-card n2 reveal reveal-d2">
+        <div class="nivel-num">02</div>
+        <div class="nivel-top">
+          <span class="nivel-badge-pill">Nível 2 · Prático</span>
+          <h3>Operação Técnica e Prática</h3>
+          <p class="nivel-obj">Desenvolver capacidade operacional segura e direcionamento profissional no campo.</p>
+          <ul class="nivel-list">
+            <li>Checklist pré-voo, inspeção e conservação do equipamento</li>
+            <li>Procedimentos de voo e boas práticas operacionais de campo</li>
+            <li>Modos de voo, leitura de telemetria e configurações avançadas</li>
+            <li>Técnicas de captação de imagem: foto e vídeo aéreo</li>
+            <li>Documentação obrigatória: ANAC, SARPAS e ANATEL na prática</li>
+            <li>Planejamento e solicitação de voo no sistema SARPAS</li>
+            <li>Direcionamento prático conforme área de atuação escolhida</li>
+          </ul>
+        </div>
+        <div class="nivel-foot">
+          <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--amarelo);"></span>
+          Parcialmente com uso do drone em campo
+        </div>
+      </div>
+
+      <div class="nivel-card n3 reveal reveal-d3">
+        <div class="nivel-num">03</div>
+        <div class="nivel-top">
+          <span class="nivel-badge-pill">Nível 3 · Avançado</span>
+          <h3>Profissionalização e Especialização</h3>
+          <p class="nivel-obj">Consolidar o aluno como profissional apto ao mercado, com encaminhamento a empresas especializadas.</p>
+          <ul class="nivel-list">
+            <li>Operação avançada e domínio completo do equipamento</li>
+            <li>Procedimentos técnicos profissionais de campo</li>
+            <li>Boas práticas comerciais e posicionamento de mercado</li>
+            <li>Habilitações técnicas por área: audiovisual, mapeamento, inspeções, agro</li>
+            <li>CAAR (MAPA) — habilitação obrigatória para drones agrícolas</li>
+            <li>Encaminhamento a empresas e cursos especializados parceiros</li>
+          </ul>
+        </div>
+        <div class="nivel-foot">
+          <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--verde);"></span>
+          Encaminhamento a empresas especializadas
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- MERCADO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section" id="mercado">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Por Que Agora?</span>
+      <div class="divider-line"></div>
+      <h2 class="sec-title">O Mercado Está em <span class="hl2">Explosão</span></h2>
+      <p class="sec-desc">O Brasil é o maior mercado de drones da América Latina. Os números mostram que esperar pode significar perder a onda.</p>
+    </div>
+
+    <div class="mercado-grid">
+      <div class="stats-list">
+
+        <div class="stat-row reveal reveal-d1">
+          <div class="stat-num-big c">162k</div>
+          <div class="stat-desc"><strong>Pilotos registrados no SARPAS.</strong> Estima-se que existam três vezes mais drones em operação sem cadastro.</div>
+        </div>
+        <div class="stat-row reveal reveal-d2">
+          <div class="stat-num-big y">+24%</div>
+          <div class="stat-desc"><strong>Crescimento em 4 anos</strong> no número de empresas especializadas em drones (765 novos negócios só em 2023, maioria MEIs).</div>
+        </div>
+        <div class="stat-row reveal reveal-d3">
+          <div class="stat-num-big g">3.000%</div>
+          <div class="stat-desc"><strong>Aumento nas vendas</strong> de drones agrícolas entre 2023 e 2025. Principal motor do mercado brasileiro.</div>
+        </div>
+        <div class="stat-row reveal reveal-d4">
+          <div class="stat-num-big c">+22%</div>
+          <div class="stat-desc"><strong>Solicitações de voo</strong> somente no 1º trimestre de 2025, segundo o DECEA. A demanda não para de crescer.</div>
+        </div>
+
+        <p style="font-size:0.72rem; color:var(--texto-mutado); margin-top:0.5rem; border-left:2px solid var(--border); padding-left:10px; line-height:1.5;">
+          Fontes: Google Trends / ANAC / DECEA / SARPAS · 2024–2025 · Atualizado mar. 2026
+        </p>
+      </div>
+
+      <div class="salary-section reveal reveal-d1">
+        <h3>Quanto Ganha um <span style="color:var(--ciano);">Piloto?</span></h3>
+        <div>
+          <div class="sal-item">
+            <div class="sal-dot" style="background:#6b7280;"></div>
+            <div class="sal-label">
+              <strong>Hobby / Informal</strong>
+              Vídeos para redes sociais, fotos aéreas, pequenos monitoramentos
+            </div>
+            <div class="sal-val" style="color:#9ca3af;">R$ 800 – 1.800<br><span style="font-size:0.7rem; font-weight:400; color:var(--texto-mutado);">/ serviço</span></div>
+          </div>
+          <div class="sal-item">
+            <div class="sal-dot" style="background:var(--ciano);"></div>
+            <div class="sal-label">
+              <strong>Iniciante</strong>
+              Imobiliárias, inspeções simples, mídia e blogs regionais
+            </div>
+            <div class="sal-val" style="color:var(--ciano);">A partir de<br>R$ 1.200<span style="font-size:0.7rem; font-weight:400; color:var(--texto-mutado);"> / projeto</span></div>
+          </div>
+          <div class="sal-item">
+            <div class="sal-dot" style="background:var(--amarelo);"></div>
+            <div class="sal-label">
+              <strong>Semiprofissional</strong>
+              Obras, mapeamentos, vídeos comerciais, segurança
+            </div>
+            <div class="sal-val" style="color:var(--amarelo);">R$ 3.500 – 6.000<br><span style="font-size:0.7rem; font-weight:400; color:var(--texto-mutado);">/ serviço</span></div>
+          </div>
+          <div class="sal-item">
+            <div class="sal-dot" style="background:var(--verde);"></div>
+            <div class="sal-label">
+              <strong>Profissional CLT</strong>
+              Engenharia, inspeções industriais, agricultura documental
+            </div>
+            <div class="sal-val" style="color:var(--verde);">A partir de<br>R$ 8.000<span style="font-size:0.7rem; font-weight:400; color:var(--texto-mutado);"> / mês</span></div>
+          </div>
+          <div class="sal-item">
+            <div class="sal-dot" style="background:#f97316;"></div>
+            <div class="sal-label">
+              <strong>Agrícola Avançado</strong>
+              Pulverização e monitoramento de grandes áreas (CAAR/MAPA)
+            </div>
+            <div class="sal-val" style="color:#f97316;">A partir de<br>R$ 18.000<span style="font-size:0.7rem; font-weight:400; color:var(--texto-mutado);"> / mês</span></div>
+          </div>
+          <div class="sal-item">
+            <div class="sal-dot" style="background:#a855f7;"></div>
+            <div class="sal-label">
+              <strong>Prestador PJ / CNPJ</strong>
+              Operações bem estruturadas com pessoa jurídica
+            </div>
+            <div class="sal-val" style="color:#a855f7;">Sem limite<br><span style="font-size:0.7rem; font-weight:400; color:var(--texto-mutado);">definido</span></div>
+          </div>
+        </div>
+        <p style="font-size:0.72rem; color:var(--texto-mutado); margin-top:0.8rem; border-left:2px solid var(--border); padding-left:10px; line-height:1.5;">* Estimativas de mercado · ANAC/DECEA/Google 2024–2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- ÁREAS DE ATUAÇÃO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section areas-bg" id="areas">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Onde Atuar</span>
+      <div class="divider-line"></div>
+      <h2 class="sec-title">Áreas de <span class="hl">Atuação</span></h2>
+      <p class="sec-desc">Drones abrem portas em setores completamente diferentes. Escolha o seu nicho e especialize-se.</p>
+    </div>
+    <div class="areas-grid-8">
+      <div class="area-card reveal reveal-d1">
+        <span class="area-icon">🌾</span>
+        <h4>Agronegócio</h4>
+        <p>Pulverização, mapeamento de safras, monitoramento de pragas e agricultura de precisão</p>
+        <span class="hot">🔥 Maior crescimento</span>
+      </div>
+      <div class="area-card reveal reveal-d2">
+        <span class="area-icon">🎬</span>
+        <h4>Filmagem & Foto</h4>
+        <p>Cinema, publicidade, eventos, jornalismo e criação de conteúdo para redes sociais</p>
+      </div>
+      <div class="area-card reveal reveal-d3">
+        <span class="area-icon">🗺️</span>
+        <h4>Mapeamento</h4>
+        <p>Topografia, cartografia, geotecnologia, aerofotogrametria e georreferenciamento</p>
+      </div>
+      <div class="area-card reveal reveal-d4">
+        <span class="area-icon">🏗️</span>
+        <h4>Inspeções</h4>
+        <p>Petróleo e gás, energia elétrica, parques eólicos, construção civil e espaços confinados</p>
+      </div>
+      <div class="area-card reveal reveal-d1">
+        <span class="area-icon">🔒</span>
+        <h4>Segurança</h4>
+        <p>Vigilância, monitoramento de tráfego, patrulhamento e segurança de grandes eventos</p>
+      </div>
+      <div class="area-card reveal reveal-d2">
+        <span class="area-icon">🔬</span>
+        <h4>Pesquisa Científica</h4>
+        <p>Coleta de dados em locais de difícil acesso e estudo de fenômenos naturais</p>
+      </div>
+      <div class="area-card reveal reveal-d3">
+        <span class="area-icon">📦</span>
+        <h4>Logística & Delivery</h4>
+        <p>Transporte de órgãos, medicamentos, e-commerce e otimização de entregas remotas</p>
+      </div>
+      <div class="area-card reveal reveal-d4">
+        <span class="area-icon">🚒</span>
+        <h4>Resgate & Defesa Civil</h4>
+        <p>Busca e salvamento, combate a incêndios, apoio em catástrofes e emergências</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- LEGISLAÇÃO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section" id="legislacao">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Regulamentação</span>
+      <div class="divider-line"></div>
+      <h2 class="sec-title">Voe Dentro da <span class="hl2">Lei</span></h2>
+      <p class="sec-desc">Ignorar a legislação pode resultar em multas, apreensão do drone e até responsabilidade civil. Entenda os órgãos que regulam o setor.</p>
+    </div>
+    <div class="leg-grid">
+
+      <div class="leg-card reveal reveal-d1">
+        <div class="leg-header">
+          <div class="leg-logo">ANAC</div>
+          <div>
+            <h4>ANAC</h4>
+            <div class="sub">Agência Nacional de Aviação Civil</div>
+          </div>
+        </div>
+        <p>Regula o uso de aeronaves remotamente pilotadas (RPA/drones) no Brasil. Drones com PMD (Peso Máximo de Decolagem) acima de 250g para uso não recreativo devem ser registrados no sistema <strong>SISANT</strong>. Drones recreativos acima de 250g também exigem cadastro.</p>
+        <p class="note">RPA = Remotely Piloted Aircraft · PMD acima de 250g → registro obrigatório, independente do uso</p>
+      </div>
+
+      <div class="leg-card y reveal reveal-d2">
+        <div class="leg-header">
+          <div class="leg-logo y">ANATEL</div>
+          <div>
+            <h4>ANATEL</h4>
+            <div class="sub">Agência Nacional de Telecomunicações</div>
+          </div>
+        </div>
+        <p>Homologa os equipamentos de radiofrequência embarcados no drone: controle remoto e transmissão de vídeo (FPV). O número de homologação ANATEL é exigido para operações legais. Sempre verifique se o modelo tem homologação ativa antes de comprar.</p>
+        <p class="note">Número ANATEL do instrutor: 02258-25-07248 · DJI Mini 5 Pro homologado</p>
+      </div>
+
+      <div class="leg-card g reveal reveal-d1">
+        <div class="leg-header">
+          <div class="leg-logo g">SARPAS</div>
+          <div>
+            <h4>SARPAS · DECEA</h4>
+            <div class="sub">Sistema de Solicitação de Acesso ao Espaço Aéreo</div>
+          </div>
+        </div>
+        <p>Plataforma do DECEA para autorizar voos de drones. Operações em áreas urbanas, próximas a aeródromos ou acima de <strong>400 pés (≈122m)</strong> exigem autorização prévia. O regime padrão para drones consumer é o <strong>VLOS</strong> (Visual Line of Sight — Linha de Visada Visual).</p>
+        <p class="note">Sem autorização SARPAS em área restrita: autuação e risco de acidente aéreo</p>
+      </div>
+
+      <div class="leg-card r reveal reveal-d2">
+        <div class="leg-header">
+          <div class="leg-logo o">CAAR</div>
+          <div>
+            <h4>CAAR · MAPA</h4>
+            <div class="sub">Habilitação para Drones Agrícolas</div>
+          </div>
+        </div>
+        <p>O Curso de Aplicação Aeroagrícola Remota é a certificação obrigatória exigida pelo <strong>Ministério da Agricultura e Pecuária</strong> para operar drones de pulverização agrícola no Brasil. Cobre legislação de agrotóxicos, toxicologia, segurança operacional e tecnologia de pulverização.</p>
+        <p class="note">Obrigatório para operar DJI Agras T25, T50 e similares · Remuneração a partir de R$ 18k/mês</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- EQUIPAMENTOS -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section equip-bg">
+  <div class="container">
+    <div class="center reveal">
+      <span class="eyebrow">Linha DJI</span>
+      <div class="divider-line"></div>
+      <h2 class="sec-title">Equipamentos por <span class="hl">Segmento</span></h2>
+      <p class="sec-desc">O curso cobre a linha Consumer DJI. Conheça o ecossistema completo para entender onde você pode atuar.</p>
+    </div>
+    <div class="equip-grid">
+      <div class="equip-card reveal reveal-d1">
+        <span class="equip-hl" style="background:var(--ciano-dim); color:var(--ciano); border:1px solid rgba(0,212,240,0.25);">Hobby / Entrada</span>
+        <h4>Linha Consumer</h4>
+        <p>Perfeita para iniciantes e hobbistas. Modelos abaixo de 250g dispensam registro ANAC para uso recreativo.</p>
+        <div class="models">
+          <span class="model-tag">Mini 4K</span><span class="model-tag">Mini 3</span><span class="model-tag">Mini 3 Pro</span>
+          <span class="model-tag">Mini 4 Pro</span><span class="model-tag">Mini 5 Pro</span><span class="model-tag">Air 3S</span>
+          <span class="model-tag">Avata 2</span><span class="model-tag">Neo</span>
+        </div>
+      </div>
+      <div class="equip-card reveal reveal-d2">
+        <span class="equip-hl" style="background:rgba(168,85,247,0.1); color:#a855f7; border:1px solid rgba(168,85,247,0.25);">Cinema / Mídia</span>
+        <h4>Profissional</h4>
+        <p>Câmeras Hasselblad, sensores maiores e recursos de cor profissional para produções de alto nível.</p>
+        <div class="models">
+          <span class="model-tag">Mavic 3 Pro</span><span class="model-tag">Mavic 3 Cine</span><span class="model-tag">Air 3S</span>
+          <span class="model-tag">Inspire 3</span>
+        </div>
+      </div>
+      <div class="equip-card reveal reveal-d3">
+        <span class="equip-hl" style="background:rgba(249,115,22,0.1); color:#f97316; border:1px solid rgba(249,115,22,0.25);">Enterprise</span>
+        <h4>Inspeção & Mapeamento</h4>
+        <p>Sensores multiespectrais, termais e LiDAR para georreferenciamento e aerofotogrametria técnica.</p>
+        <div class="models">
+          <span class="model-tag">Matrice M30</span><span class="model-tag">M300 RTK</span><span class="model-tag">M350 RTK</span>
+          <span class="model-tag">Mavic 3E</span><span class="model-tag">DJI Dock 3</span>
+        </div>
+      </div>
+      <div class="equip-card reveal reveal-d1">
+        <span class="equip-hl" style="background:rgba(34,197,94,0.1); color:var(--verde); border:1px solid rgba(34,197,94,0.25);">Agricultura · CAAR</span>
+        <h4>Pulverização</h4>
+        <p>Mercado com crescimento de 3.000%. Exige habilitação CAAR (MAPA) obrigatória para operação legal.</p>
+        <div class="models">
+          <span class="model-tag">Agras T25</span><span class="model-tag">Agras T50</span>
+        </div>
+      </div>
+      <div class="equip-card reveal reveal-d2">
+        <span class="equip-hl" style="background:rgba(245,196,0,0.1); color:var(--amarelo); border:1px solid rgba(245,196,0,0.25);">Logística Aérea</span>
+        <h4>Delivery</h4>
+        <p>Transporte de cargas de até 30kg. Uso em logística médica, agro e regiões de difícil acesso.</p>
+        <div class="models">
+          <span class="model-tag">FlyCart 30</span>
+        </div>
+      </div>
+      <div class="equip-card reveal reveal-d3">
+        <span class="equip-hl" style="background:rgba(99,102,241,0.1); color:#818cf8; border:1px solid rgba(99,102,241,0.25);">Espaços Confinados</span>
+        <h4>Inspeção Interna</h4>
+        <p>Inspeção de tubulações, chaminés e tanques onde drones convencionais não alcançam.</p>
+        <div class="models">
+          <span class="model-tag">Flyability Elios 3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CTA / CONTATO -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="section cta-section" id="contato">
+  <div class="cta-bg-glow"></div>
+  <div class="container">
+    <div class="cta-border reveal">
+      <div class="tag tag-ciano" style="margin-bottom:1.5rem;">Vagas Limitadas</div>
+      <h2>Pronto para <span class="hl">Decolar?</span></h2>
+      <p>Cursos individuais ou em grupos de até 5 alunos. Valor e local a combinar conforme sua disponibilidade. Você pode participar com ou sem drone próprio.</p>
+
+      <div class="cta-cards">
+        <div class="cta-card">
+          <div class="ci">👤</div>
+          <span class="cl">Formato</span>
+          <span class="cv">Individual ou até 5 alunos</span>
+        </div>
+        <div class="cta-card">
+          <div class="ci">⏱️</div>
+          <span class="cl">Carga Horária</span>
+          <span class="cv">8h (Nível 1) · Variável</span>
+        </div>
+        <div class="cta-card">
+          <div class="ci">📍</div>
+          <span class="cl">Local</span>
+          <span class="cv">Noroeste Fluminense · RJ</span>
+        </div>
+        <div class="cta-card">
+          <div class="ci">🚁</div>
+          <span class="cl">Drone Próprio</span>
+          <span class="cv">Não é obrigatório</span>
+        </div>
+      </div>
+
+      <a href="https://www.instagram.com/dronecidade" target="_blank" class="btn-cta-big">
+        Falar com o Instrutor ›
+      </a>
+
+      <div class="social-row">
+        <a href="https://www.instagram.com/dronecidade" target="_blank" class="soc-link">📷 @dronecidade</a>
+        <a href="https://www.instagram.com/evandrolisboamkt" target="_blank" class="soc-link">📷 @evandrolisboamkt</a>
+        <a href="https://www.instagram.com/droneclubnoroesterj" target="_blank" class="soc-link">🕹️ @droneclubnoroesterj</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ══════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Drone<span>Cidade</span></div>
+        <p style="font-size:0.73rem; color:var(--texto-mutado); margin-top:4px;">Evandro Lisboa · Piloto UAS desde 2018 · DCN RJ</p>
+      </div>
+      <div class="footer-links">
+        <a href="#curso">Curso</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#areas">Áreas</a>
+        <a href="#legislacao">Legislação</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Dronecidade · Evandro Lisboa<br>
+        ANAC PR-957280421 · ANATEL 02258-25-07248
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const el = document.querySelector(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// Close mobile menu on outside click
+document.addEventListener('click', e => {
+  const menu = document.getElementById('mobileNav');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.hamburger')) {
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
